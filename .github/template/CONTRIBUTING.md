@@ -3,7 +3,16 @@
 ## Setup
 
 Read `AGENTS.md` first: it is written for people as much as for agents. Then install the
-toolchain the project names there.
+toolchain the project names there, and the git hooks:
+
+```bash
+pipx install pre-commit   # or: uv tool install pre-commit, brew install pre-commit
+pre-commit install
+```
+
+The hooks check every commit (whitespace, YAML, JSON and TOML, secrets, spelling, Markdown,
+workflows, `.editorconfig`), its message (a Conventional Commit), and run `./scripts/check`
+before a push. The CI runs the same hooks: skipping them locally only delays the failure.
 
 ## Making a change
 
@@ -11,7 +20,16 @@ toolchain the project names there.
 2. Make the change, with its tests.
 3. Run `./scripts/check`: the CI runs the same script.
 4. Commit with a Conventional Commit message (`feat(scope): subject`, `fix: subject`).
-5. Open a pull request that says what changed, why, and how it was checked.
+5. Open a pull request whose title is a Conventional Commit: it is squash-merged, and its
+   title becomes the commit on `main`. Pick the template of the change by adding
+   `&template=feature.md` (or `fix.md`, `docs.md`, `refactor.md`, `chore.md`) to the URL.
+
+## Releases
+
+release-please keeps a release pull request open from the commits on `main`: `feat` bumps the
+minor version, `fix` the patch, `feat!` or `BREAKING CHANGE` the major (the minor while the
+version is below 1.0). Merging that pull request writes `CHANGELOG.md` and `version.txt`, tags
+the version and publishes the GitHub release.
 
 Pin exact versions and commit the lockfile. No dependency under GPL, AGPL or LGPL. Never
 commit a secret: if you did, rotate it first. A vulnerability is reported as `SECURITY.md`

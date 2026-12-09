@@ -2,10 +2,11 @@
 
 {{DESCRIPTION}}
 
-Run `./scripts/check` before every commit: the CI runs the same script.
+Run `./scripts/check` before every commit: the CI runs the same script, and the git hooks
+(`pre-commit install`) run it before a push.
 
 - Everything is in English: code, comments, documentation.
-- Commit messages are Conventional Commits.
+- Commit messages and pull request titles are Conventional Commits: release-please versions from them.
 - Never commit a secret. Pin exact versions and commit the lockfile.
 - No GPL, AGPL or LGPL dependency.
 - `CLAUDE.md` is one line, `@AGENTS.md`: edit this file, not that one.

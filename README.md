@@ -17,15 +17,17 @@
 
 1. **Use this template** (or `gh repo create <owner>/<name> --template forgeron-sh/template --private`), and give the repository a description: it becomes the bold line of the README.
 2. The `Init` workflow runs on the first push. It fills `README.md`, `CONTRIBUTING.md`, `SECURITY.md`, `SUPPORT.md`, `AGENTS.md`, `CHANGELOG.md`, `CODEOWNERS` and the issue form config from `.github/template/`, draws the banner from the repository's name, and commits.
-3. Then, by hand: delete `.github/workflows/init.yml` (the workflow token may not touch workflow files), install the toolchain in `ci.yml`, add the project's checks to `scripts/check`, turn on private vulnerability reporting, and fill `nanofactory.toml` with the skill `nf-setup`.
+3. Then, by hand: run `pre-commit install`, allow GitHub Actions to create pull requests (Settings, Actions, General) for release-please, delete `.github/workflows/init.yml` (the workflow token may not touch workflow files), install the toolchain in `ci.yml`, add the project's checks to `scripts/check`, turn on private vulnerability reporting, and fill `nanofactory.toml` with the skill `nf-setup`.
 
 ## What is inside
 
 | Path | What it holds |
 | --- | --- |
 | `.github/template/` | The files the `Init` workflow fills with the name, description and owner. |
-| `.github/workflows/` | `ci.yml` runs `./scripts/check`; `init.yml` initialises a new copy once. |
-| `.github/` | Issue forms (bug, feature), pull request template, Dependabot for the actions. |
+| `.github/workflows/` | `ci.yml` runs the hooks and `./scripts/check`; `release-please.yml` the releases; `pr-title.yml` checks that the title is a Conventional Commit; `init.yml` initialises a new copy once. |
+| `.github/` | Issue forms (bug, feature, documentation, question), a pull request template per kind of change (`PULL_REQUEST_TEMPLATE/`), Dependabot for the actions. |
+| `.pre-commit-config.yaml` | Git hooks: file hygiene, secrets (gitleaks), `.editorconfig`, spelling (typos), Markdown, workflows (actionlint), Conventional Commits, `./scripts/check` before a push. |
+| `release-please-config.json` | Releases from Conventional Commits: version, changelog, tag, GitHub release. |
 | `assets/` | The banner, drawn by `scripts/banner.py <name>` (Python, standard library only). |
 | `docs/` | Skeletons of the white paper and the architecture. |
 | `scripts/check` | The one entry point of the checks, for the CI and for you. |

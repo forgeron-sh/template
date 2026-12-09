@@ -1,0 +1,23 @@
+# Keeps a release pull request open from the Conventional Commits on main: merging it bumps
+# version.txt, writes CHANGELOG.md, tags the version and publishes the GitHub release.
+# Needs, once, in the repository settings: Actions, General, "Allow GitHub Actions to create
+# and approve pull requests".
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: googleapis/release-please-action@21a2b05a5faf3c5fea4996318c611f7d506ce848 # v5.0.1
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
