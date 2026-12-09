@@ -30,7 +30,8 @@ Status: design. The thesis is in the [white paper](docs/white-paper.md), the lay
 ## Getting started
 
 ```bash
-./scripts/check
+./scripts/setup   # the tools of .prototools (proto) and the git hooks (pre-commit)
+./scripts/check   # what the CI checks
 ```
 
 Prerequisites, conventions and the full check are in [CONTRIBUTING.md](CONTRIBUTING.md).

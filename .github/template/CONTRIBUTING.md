@@ -3,12 +3,15 @@
 ## Setup
 
 Read `AGENTS.md` first: it is written for people as much as for agents. Then install the
-toolchain the project names there, and the git hooks:
+two tools, once per machine, and prepare the clone:
 
 ```bash
+curl -fsSL https://moonrepo.dev/install/proto.sh | bash   # proto: the versions of .prototools
 pipx install pre-commit   # or: uv tool install pre-commit, brew install pre-commit
-pre-commit install
+./scripts/setup           # proto install, then pre-commit install
 ```
+
+proto installs the exact versions pinned in `.prototools`, the same as the CI's.
 
 The hooks check every commit (whitespace, YAML, JSON and TOML, secrets, spelling, Markdown,
 workflows, `.editorconfig`), its message (a Conventional Commit), and run `./scripts/check`

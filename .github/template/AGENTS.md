@@ -14,6 +14,7 @@ Run `./scripts/check` before every commit: the CI runs the same script, and the 
 ## Where things are
 
 - `docs/` the white paper, the architecture and the rest of the documentation.
+- `.prototools` the pinned versions of the tools (proto); `scripts/setup` installs them and the git hooks.
 - `scripts/check` the checks; `scripts/banner.py` redraws `assets/banner.svg` and `assets/banner.png`.
 
 ## Work method: Nanofactory
