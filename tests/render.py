@@ -11,6 +11,7 @@
 Copier renders the committed template (HEAD) unless --dirty is given.
 """
 import argparse
+import json
 import os
 import pathlib
 import re
@@ -47,7 +48,7 @@ PRESET_FILES = {
 FOREIGN = {"package.json", "Cargo.toml", "apps", "packages", "crates", ".moon"}
 # Template syntax left in a rendered file; GitHub's `${{ }}` is not one.
 LEFTOVER = re.compile(r"(?<!\$)\{\{|\{%|%\}")
-SKIP_DIRS = {".git", "node_modules", "target", ".nanofactory", "assets"}
+SKIP_DIRS = {".git", "node_modules", "target", "assets"}
 
 
 def sh(*cmd, cwd=None, env=None):
@@ -98,6 +99,16 @@ def verify(dst):
         for number, line in enumerate(text.splitlines(), 1):
             if LEFTOVER.search(line):
                 errors.append(f"template syntax left: {rel}:{number}: {line.strip()}")
+    method = re.search(r"^method: (\S+)$", answers, re.M).group(1)
+    settings = json.loads((dst / ".claude" / "settings.json").read_text(encoding="utf-8"))
+    agents = (dst / "AGENTS.md").read_text(encoding="utf-8")
+    plugin = "nanofactory@nanofactory" in settings.get("enabledPlugins", {})
+    section = "## Work method: Nanofactory" in agents and "- Linear: workspace `" in agents
+    if (method == "nanofactory") != plugin or (method == "nanofactory") != section:
+        errors.append(f"method {method}: plugin declared {plugin}, AGENTS.md section {section}")
+    for copy in (".nanofactory", "nanofactory.toml", ".claude/skills/nf-run"):
+        if (dst / copy).exists():
+            errors.append(f"copy of the Nanofactory method: {copy}")
     for script in (dst / "scripts").iterdir():
         if script.suffix != ".py" and not os.access(script, os.X_OK):
             errors.append(f"not executable: scripts/{script.name}")

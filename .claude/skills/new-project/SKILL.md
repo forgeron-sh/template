@@ -23,7 +23,7 @@ Read `copier.yml` for the current questions and choices; do not rely on this lis
   - `base` for another language, or when the stack is not decided.
 
   A project that needs both Rust and TypeScript: say that no preset combines them yet, propose the preset of the main part, and record the gap for the owner.
-- `method`: `nanofactory` by default (work planned with missions and decisions); `none` for a small tool or an experiment. Minifactory is not available yet: say so if asked.
+- `method`: `nanofactory` by default (the work lives in Linear: tickets, deliveries, decisions, through the Claude Code plugin); then `linear_workspace` (`forgeronsh` unless told otherwise) and `linear_team`, the team's key (propose two to four capitals from the name; `nf-setup` creates the team if it does not exist); `none` for a small tool or an experiment. Minifactory is not available yet: say so if asked.
 - `license`: `Apache-2.0` by default, `MIT` if asked. `updates`: `renovate` by default. `release`: yes, unless nothing will ever be published.
 
 Show the proposal as a short table, with the folder (or repository) the project will be created in, and ask the owner to confirm or change it. Use the question tool when there is one, one question per open choice. Do not render before the owner confirms.
@@ -37,6 +37,7 @@ uvx copier@9.19.1 copy --trust --defaults \
   --data project_name=<name> --data description="<sentence>" --data owner=<owner> \
   --data preset=<preset> --data method=<method> --data license=<licence> \
   --data updates=<updates> --data release=<true|false> \
+  --data linear_workspace=<workspace> --data linear_team=<KEY> \
   gh:forgeronsh/template <folder>
 ```
 
@@ -64,7 +65,7 @@ Creating a repository and pushing are outward actions: do them only when the own
 
 - Create the repository (private unless told otherwise) with the description, add the remote, push `main`.
 - The owner runs `./scripts/github-settings` once, as an admin: the protections of `main` and of the release tags, squash merges, secret scanning, Dependabot alerts. A cloud session usually cannot write repository settings: give the owner the command instead.
-- With `method = nanofactory`: the skill `nf-setup` fills `nanofactory.toml` (Linear workspace and team).
+- With `method = nanofactory`: install the plugin once (`claude plugin marketplace add forgeronsh/nanofactory`, then `claude plugin install nanofactory@nanofactory`), then the skill `nf-setup` creates in Linear what the team lacks.
 - With `updates = renovate`: the Renovate GitHub app must be installed on the repository (or the organisation).
 
 ## 6. Report

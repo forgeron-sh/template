@@ -10,10 +10,7 @@
     "CHANGELOG.md",
     "**/dist/**",
     "**/.wrangler/**",
-    ".nanofactory/**",
-    ".claude/skills/nf-*/**",
     ".copier-answers.yml",
-    "nanofactory.toml",
     "**/*.md"
   ]
 }

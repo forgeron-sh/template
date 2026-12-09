@@ -37,7 +37,7 @@ Once the repository is on GitHub, its owner runs `./scripts/github-settings` onc
 | --- | --- |
 | `project_name`, `description`, `owner` | The repository's name (kebab-case), its one sentence, its GitHub owner. |
 | `preset` | `base`: any language, scripts to fill. `ts`: a TypeScript monorepo with Bun, moon, oxlint, oxfmt, vitest, knip, dependency-cruiser, as in Stackforge and Linear. `cloudflare`: the TypeScript preset with a Worker (Hono, Wrangler). `rust`: a Cargo workspace with a core library free of I/O and a command line, strict lints, nextest and cargo-deny. |
-| `method` | `nanofactory` (`.nanofactory/`, the `nf-*` skills, `nanofactory.toml`) or `none`. Minifactory is listed and not available yet. |
+| `method` | `nanofactory` or `none`. Nanofactory is the Claude Code plugin `nanofactory@nanofactory`: the project gets a section of `AGENTS.md` naming the Linear workspace and team (`linear_workspace`, `linear_team`) and the plugin declared in `.claude/settings.json`; nothing of the method is copied. Minifactory is listed and not available yet. |
 | `license` | `Apache-2.0` or `MIT`. |
 | `updates` | `renovate` (actions by digest, packages, pre-commit hooks, the versions of `.prototools` and of the workflows; minor and patch merged once `ci-ok` is green) or `dependabot`. |
 | `release` | release-please: a release pull request, then a tag and a GitHub release. |
