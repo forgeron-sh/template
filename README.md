@@ -24,8 +24,8 @@
 | Path | What it holds |
 | --- | --- |
 | `.github/template/` | The files the `Init` workflow fills with the name, description and owner. |
-| `.github/workflows/ci.yml` | In parallel: hooks, lint, test, build and the secret scan of the whole history, then `ci-ok`, the one check to require. Least privilege per job, actions pinned by SHA, no persisted credentials, documentation-only pull requests skip lint, test and build, a new push cancels the running checks, results in the job summary, test reports and `dist/` kept as artifacts. |
-| `.github/workflows/` | `release-please.yml` the releases (with an attested publish job to uncomment), `pr-title.yml` the Conventional Commit title, `init.yml` the initialisation of a new copy. |
+| `.github/workflows/ci.yml` | In parallel: hooks, lint, test, build and the secret scan of the whole history, the dependency review of a pull request (vulnerabilities, GPL-family licences), then `ci-ok`, the one check to require. Harden-Runner in audit mode on every job of every workflow. Least privilege per job, actions pinned by SHA, no persisted credentials, documentation-only pull requests skip lint, test and build, a new push cancels the running checks, results in the job summary, test reports and `dist/` kept as artifacts. |
+| `.github/workflows/` | `release-please.yml` the releases (with an attested publish job to uncomment), `pr-title.yml` the Conventional Commit title, `init.yml` the initialisation of a new copy, `codeql.yml` the static analysis (the workflows; a project adds its languages), `scorecard.yml` the OpenSSF Scorecard grade and badge. Dependency review, CodeQL and Scorecard need a public repository, or GitHub Advanced Security for the first two. |
 | `.github/actions/run/` | Runs `scripts/<name>` with its output folded, its result and duration in the job summary, the end of its output there on failure. |
 | `.github/scripts/junit-summary.py` | Turns the JUnit reports of `reports/` into the job summary and annotations on the failing lines. |
 | `.github/zizmor.yml` | The security audit of the workflows (zizmor, a pre-commit hook). |

@@ -11,6 +11,7 @@
   <a href="https://github.com/{{OWNER}}/{{PROJECT_NAME}}/actions/workflows/ci.yml"><img src="https://github.com/{{OWNER}}/{{PROJECT_NAME}}/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="https://github.com/{{OWNER}}/{{PROJECT_NAME}}/releases"><img src="https://img.shields.io/github/v/release/{{OWNER}}/{{PROJECT_NAME}}?style=flat-square&labelColor=0a0a0a&color=2e2e2e&label=version" alt="Version" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/{{OWNER}}/{{PROJECT_NAME}}?style=flat-square&labelColor=0a0a0a&color=2e2e2e" alt="License" /></a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/{{OWNER}}/{{PROJECT_NAME}}"><img src="https://img.shields.io/ossf-scorecard/github.com/{{OWNER}}/{{PROJECT_NAME}}?style=flat-square&labelColor=0a0a0a&color=2e2e2e&label=openssf+scorecard" alt="OpenSSF Scorecard" /></a>
 </p>
 
 <p align="center">
