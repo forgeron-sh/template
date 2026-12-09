@@ -17,7 +17,8 @@ The parts of {{ project_name }} and how they depend on each other.
 | `.moon/` | The workspace (projects), the toolchains and the tasks every project inherits (`typecheck`). |
 {%- endif %}
 {%- if rust %}
-| `crates/{{ project_name }}/` | The crate: the library (`src/lib.rs`) and its command line (`src/main.rs`). |
+| `crates/core/` | `{{ project_name }}-core`: the domain, a library free of I/O. The first crate to replace with real code. |
+| `crates/cli/` | `{{ project_name }}-cli`: the command line, binary `{{ project_name }}`. Reads arguments, calls the core, prints. |
 | `Cargo.toml` | The workspace: members, pinned dependencies, lints. |
 {%- endif %}
 | `docs/` | The documentation. |
@@ -34,6 +35,8 @@ The parts of {{ project_name }} and how they depend on each other.
 - A project imports only the packages its `package.json` declares.
 {%- elif rust %}
 
+- `core` does no I/O and depends on no other crate of the workspace: the I/O lives in the crates that use it (`cli`, and the next ones: a server, a store).
+- A new crate is a folder of `crates/`, named `{{ project_name }}-<role>` in its `Cargo.toml`, with a line in the table above.
 - Dependencies are declared once, pinned, in `[workspace.dependencies]`; `deny.toml` lists the accepted licences and sources.
 {%- else %}
 

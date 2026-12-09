@@ -8,9 +8,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/forgeron-sh/template/actions/workflows/ci.yml"><img src="https://github.com/forgeron-sh/template/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
-  <a href="https://github.com/forgeron-sh/template/releases"><img src="https://img.shields.io/github/v/release/forgeron-sh/template?style=flat-square&labelColor=0a0a0a&color=2e2e2e&label=version" alt="Version" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/forgeron-sh/template?style=flat-square&labelColor=0a0a0a&color=2e2e2e" alt="License" /></a>
+  <a href="https://github.com/forgeronsh/template/actions/workflows/ci.yml"><img src="https://github.com/forgeronsh/template/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://github.com/forgeronsh/template/releases"><img src="https://img.shields.io/github/v/release/forgeronsh/template?style=flat-square&labelColor=0a0a0a&color=2e2e2e&label=version" alt="Version" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/forgeronsh/template?style=flat-square&labelColor=0a0a0a&color=2e2e2e" alt="License" /></a>
 </p>
 
 ## Start a project
@@ -20,7 +20,7 @@
 **By hand**, with [Copier](https://copier.readthedocs.io) 9.19.1 or later:
 
 ```bash
-uvx copier@9.19.1 copy --trust gh:forgeron-sh/template my-project
+uvx copier@9.19.1 copy --trust gh:forgeronsh/template my-project
 ```
 
 `--trust` lets the template run its tasks: draw the banner, `bun install` or `cargo generate-lockfile`. Then, in the project:
@@ -36,7 +36,7 @@ Once the repository is on GitHub, its owner runs `./scripts/github-settings` onc
 | Question | Choices |
 | --- | --- |
 | `project_name`, `description`, `owner` | The repository's name (kebab-case), its one sentence, its GitHub owner. |
-| `preset` | `base`: any language, scripts to fill. `ts`: a TypeScript monorepo with Bun, moon, oxlint, oxfmt, vitest, knip, dependency-cruiser, as in Stackforge and Linear. `cloudflare`: the TypeScript preset with a Worker (Hono, Wrangler). `rust`: a Cargo workspace with one crate, strict lints, nextest and cargo-deny. |
+| `preset` | `base`: any language, scripts to fill. `ts`: a TypeScript monorepo with Bun, moon, oxlint, oxfmt, vitest, knip, dependency-cruiser, as in Stackforge and Linear. `cloudflare`: the TypeScript preset with a Worker (Hono, Wrangler). `rust`: a Cargo workspace with a core library free of I/O and a command line, strict lints, nextest and cargo-deny. |
 | `method` | `nanofactory` (`.nanofactory/`, the `nf-*` skills, `nanofactory.toml`) or `none`. Minifactory is listed and not available yet. |
 | `license` | `Apache-2.0` or `MIT`. |
 | `updates` | `renovate` (actions by digest, packages, pre-commit hooks, the versions of `.prototools` and of the workflows; minor and patch merged once `ci-ok` is green) or `dependabot`. |

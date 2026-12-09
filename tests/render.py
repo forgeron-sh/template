@@ -41,7 +41,7 @@ PRESET_FILES = {
     "ts": ["package.json", "bun.lock", ".moon/workspace.yml", "packages/core/src/index.ts"],
     "cloudflare": ["package.json", "bun.lock", ".moon/workspace.yml", "packages/core/src/index.ts",
                    "apps/worker/wrangler.jsonc", "apps/worker/src/app.ts"],
-    "rust": ["Cargo.toml", "Cargo.lock", "rust-toolchain.toml", "crates/demo-rust/src/lib.rs"],
+    "rust": ["Cargo.toml", "Cargo.lock", "rust-toolchain.toml", "crates/core/src/lib.rs", "crates/cli/src/main.rs"],
 }
 # Files of a preset that must not leak into another one.
 FOREIGN = {"package.json", "Cargo.toml", "apps", "packages", "crates", ".moon"}

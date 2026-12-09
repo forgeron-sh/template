@@ -11,6 +11,7 @@ publish = false
 
 # Pinned exactly (`=1.2.3`); a crate takes one with `name.workspace = true`.
 [workspace.dependencies]
+{{ project_name }}-core = { path = "crates/core" }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"

@@ -15,7 +15,7 @@ Ask what the project is for, in their words: what it does, for whom, what it mus
 
 Read `copier.yml` for the current questions and choices; do not rely on this list being complete. Propose, each with one line of reason:
 
-- `project_name`: kebab-case, short, available as a repository name; `description`: one sentence, the bold line of the README; `owner`: `forgeron-sh` unless told otherwise.
+- `project_name`: kebab-case, short, available as a repository name; `description`: one sentence, the bold line of the README; `owner`: `forgeronsh` unless told otherwise.
 - `preset`:
   - `cloudflare` for anything served on the web or as an API on Cloudflare (Workers, D1, KV, R2);
   - `ts` for TypeScript libraries, tools or several packages that do not run on Cloudflare;
@@ -37,10 +37,10 @@ uvx copier@9.19.1 copy --trust --defaults \
   --data project_name=<name> --data description="<sentence>" --data owner=<owner> \
   --data preset=<preset> --data method=<method> --data license=<licence> \
   --data updates=<updates> --data release=<true|false> \
-  gh:forgeron-sh/template <folder>
+  gh:forgeronsh/template <folder>
 ```
 
-- Render from `gh:forgeron-sh/template`, which takes the latest release, so that `copier update` works later. Use the local checkout (`.`) only to try an unreleased change, and say so: such a project records a local path and must be pointed back at the repository before it can update.
+- Render from `gh:forgeronsh/template`, which takes the latest release, so that `copier update` works later. Use the local checkout (`.`) only to try an unreleased change, and say so: such a project records a local path and must be pointed back at the repository before it can update.
 - `--trust` runs the template's tasks: the banner, `bun install` for the TypeScript presets, `cargo generate-lockfile` for Rust. They need Python 3, and Bun or Rust for those presets.
 - The folder must not exist, or be an empty clone of the new repository.
 
@@ -56,7 +56,7 @@ git init -b main          # skip in a clone
 
 If a step fails, it is the template's fault, not the project's: report it to the owner with the error, fix it in this repository on a branch (a `fix:` commit, with `python3 tests/render.py run --dirty <case>`), and render again. Do not patch the generated project by hand.
 
-Then write the owner's goal into the project: the `## About` paragraph of `README.md` and the opening of `docs/white-paper.md`, from what they said in step 1, in their terms. Commit everything on `main` as `chore: initialise <name> from forgeron-sh/template`.
+Then write the owner's goal into the project: the `## About` paragraph of `README.md` and the opening of `docs/white-paper.md`, from what they said in step 1, in their terms. Commit everything on `main` as `chore: initialise <name> from forgeronsh/template`.
 
 ## 5. Publish, only if asked
 

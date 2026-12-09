@@ -16,7 +16,7 @@ Run `./scripts/check` before every commit: the CI runs the same script, and the 
 - `docs/` the white paper, the architecture and the rest of the documentation.
 - `.prototools` the pinned versions of the tools (proto); `scripts/setup` installs them and the git hooks.
 - `scripts/lint`, `scripts/test`, `scripts/build` the steps of the CI; `scripts/check` runs them all; `scripts/banner.py` redraws `assets/banner.svg` and `assets/banner.png`.
-- `.copier-answers.yml` the answers this repository was made from (`forgeron-sh/template`, Copier). `copier update` brings the template's later versions; never edit the file by hand (skill `template`).
+- `.copier-answers.yml` the answers this repository was made from (`forgeronsh/template`, Copier). `copier update` brings the template's later versions; never edit the file by hand (skill `template`).
 {%- if ts %}
 
 ## TypeScript
@@ -43,6 +43,7 @@ Run `./scripts/check` before every commit: the CI runs the same script, and the 
 
 - A Cargo workspace: one crate per folder of `crates/`, the toolchain pinned in `rust-toolchain.toml` (rustup reads it), dependencies pinned exactly (`=1.2.3`) in `[workspace.dependencies]`.
 - No `unsafe`, `unwrap`, `expect`, `panic` or indexing in library code: the workspace lints say so (tests are allowed them in `clippy.toml`). `#[expect(lint, reason = "...")]`, never `#[allow]`.
+- `crates/core` holds the domain and does no I/O; `crates/cli` is the binary. One crate depends on another through `[workspace.dependencies]` (`path`).
 - Libraries use thiserror, binaries anyhow.
 - `cargo fmt` what you touched; `scripts/lint` runs `cargo fmt --check` and `cargo clippy -- -D warnings`, and `cargo deny check` (licences, sources) when cargo-deny is installed.
 {%- endif %}

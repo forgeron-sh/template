@@ -1,4 +1,4 @@
-# The questions a new project answers. `copier copy gh:forgeron-sh/template <folder>` asks them;
+# The questions a new project answers. `copier copy gh:forgeronsh/template <folder>` asks them;
 # the skill `new-project` (.claude/skills/) asks them in conversation and passes the answers
 # with --data. The answers are kept in `.copier-answers.yml`, which `copier update` reads.
 _min_copier_version: "9.19.1"
@@ -59,7 +59,7 @@ description:
 owner:
   type: str
   help: The GitHub owner (organisation or user)
-  default: forgeron-sh
+  default: forgeronsh
 
 preset:
   type: str
@@ -68,7 +68,7 @@ preset:
     "Base: any language, scripts to fill": base
     "TypeScript: Bun, moon, oxlint, oxfmt, vitest, knip, dependency-cruiser": ts
     "Cloudflare: the TypeScript preset with a Worker (Hono, Wrangler)": cloudflare
-    "Rust: a Cargo workspace with one crate": rust
+    "Rust: a Cargo workspace, a core library and a command line": rust
   default: base
 
 method:
