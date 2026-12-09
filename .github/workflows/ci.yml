@@ -54,7 +54,7 @@ jobs:
       fail-fast: false
       matrix:
         # python3 tests/render.py list
-        case: [base, base-minimal, ts-monorepo, cloudflare, rust]
+        case: [base, base-minimal, ts, cloudflare, rust]
     env:
       CASE: ${{ matrix.case }}
     steps:

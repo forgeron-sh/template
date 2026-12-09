@@ -66,8 +66,8 @@ preset:
   help: The starting point
   choices:
     "Base: any language, scripts to fill": base
-    "TypeScript monorepo: Bun, moon, oxlint, oxfmt, vitest, knip, dependency-cruiser": ts-monorepo
-    "Cloudflare: the TypeScript monorepo with a Worker (Hono, Wrangler)": cloudflare
+    "TypeScript: Bun, moon, oxlint, oxfmt, vitest, knip, dependency-cruiser": ts
+    "Cloudflare: the TypeScript preset with a Worker (Hono, Wrangler)": cloudflare
     "Rust: a Cargo workspace with one crate": rust
   default: base
 
@@ -111,7 +111,7 @@ release:
 # Computed: never asked.
 ts:
   type: bool
-  default: "{{ preset in ['ts-monorepo', 'cloudflare'] }}"
+  default: "{{ preset in ['ts', 'cloudflare'] }}"
   when: false
 cloudflare:
   type: bool

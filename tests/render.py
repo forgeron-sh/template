@@ -27,7 +27,7 @@ CASES = {
     "base": {"preset": "base"},
     "base-minimal": {"preset": "base", "method": "none", "license": "MIT",
                      "updates": "dependabot", "release": "false"},
-    "ts-monorepo": {"preset": "ts-monorepo"},
+    "ts": {"preset": "ts"},
     "cloudflare": {"preset": "cloudflare", "updates": "dependabot"},
     "rust": {"preset": "rust", "method": "none"},
 }
@@ -38,7 +38,7 @@ COMMON = [".copier-answers.yml", "README.md", "AGENTS.md", "CLAUDE.md", "LICENSE
           ".github/workflows/codeql.yml", ".pre-commit-config.yaml", "scripts/github-settings"]
 PRESET_FILES = {
     "base": [],
-    "ts-monorepo": ["package.json", "bun.lock", ".moon/workspace.yml", "packages/core/src/index.ts"],
+    "ts": ["package.json", "bun.lock", ".moon/workspace.yml", "packages/core/src/index.ts"],
     "cloudflare": ["package.json", "bun.lock", ".moon/workspace.yml", "packages/core/src/index.ts",
                    "apps/worker/wrangler.jsonc", "apps/worker/src/app.ts"],
     "rust": ["Cargo.toml", "Cargo.lock", "rust-toolchain.toml", "crates/demo-rust/src/lib.rs"],

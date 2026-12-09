@@ -18,7 +18,7 @@ Read `copier.yml` for the current questions and choices; do not rely on this lis
 - `project_name`: kebab-case, short, available as a repository name; `description`: one sentence, the bold line of the README; `owner`: `forgeron-sh` unless told otherwise.
 - `preset`:
   - `cloudflare` for anything served on the web or as an API on Cloudflare (Workers, D1, KV, R2);
-  - `ts-monorepo` for TypeScript libraries, tools or several packages that do not run on Cloudflare;
+  - `ts` for TypeScript libraries, tools or several packages that do not run on Cloudflare;
   - `rust` for a binary, a library or a performance-critical engine in Rust;
   - `base` for another language, or when the stack is not decided.
 

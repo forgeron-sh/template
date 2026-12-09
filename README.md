@@ -36,7 +36,7 @@ Once the repository is on GitHub, its owner runs `./scripts/github-settings` onc
 | Question | Choices |
 | --- | --- |
 | `project_name`, `description`, `owner` | The repository's name (kebab-case), its one sentence, its GitHub owner. |
-| `preset` | `base`: any language, scripts to fill. `ts-monorepo`: Bun, moon, TypeScript, oxlint, oxfmt, vitest, knip, dependency-cruiser, as in Stackforge and Linear. `cloudflare`: the TypeScript monorepo with a Worker (Hono, Wrangler). `rust`: a Cargo workspace with one crate, strict lints, nextest and cargo-deny. |
+| `preset` | `base`: any language, scripts to fill. `ts`: a TypeScript monorepo with Bun, moon, oxlint, oxfmt, vitest, knip, dependency-cruiser, as in Stackforge and Linear. `cloudflare`: the TypeScript preset with a Worker (Hono, Wrangler). `rust`: a Cargo workspace with one crate, strict lints, nextest and cargo-deny. |
 | `method` | `nanofactory` (`.nanofactory/`, the `nf-*` skills, `nanofactory.toml`) or `none`. Minifactory is listed and not available yet. |
 | `license` | `Apache-2.0` or `MIT`. |
 | `updates` | `renovate` (actions by digest, packages, pre-commit hooks, the versions of `.prototools` and of the workflows; minor and patch merged once `ci-ok` is green) or `dependabot`. |
