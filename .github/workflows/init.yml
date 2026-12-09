@@ -9,16 +9,18 @@ on:
     branches: [main]
   workflow_dispatch:
 
-permissions:
-  contents: write
+permissions: {}
 
 jobs:
   init:
     if: github.repository != 'forgeron-sh/template'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: write
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # The job pushes its commit, so it keeps the checkout's credentials.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 # zizmor: ignore[artipacked]
       - id: pending
         run: |
           if [ -d .github/template ]; then echo "run=true" >> "$GITHUB_OUTPUT"; fi

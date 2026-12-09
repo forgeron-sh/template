@@ -5,3 +5,6 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # A new version waits a week before it is proposed: time for a compromised release to be caught.
+    cooldown:
+      default-days: 7

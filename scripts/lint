@@ -1,0 +1,19 @@
+#!/usr/bin/env sh
+# Lint, format check and type check: CI runs it in the `lint` job, `scripts/check` locally.
+# In CI ($GITHUB_ACTIONS=true), prefer each tool's GitHub output so that findings become
+# annotations on the diff: `eslint -f github`, `oxlint --format github`, `ruff --output-format github`,
+# `cargo clippy --message-format short` with a problem matcher…
+set -eu
+cd "$(dirname "$0")/.."
+
+# The template's placeholders must all be filled.
+rc=0
+git grep -nE '\{\{(PROJECT_NAME|DESCRIPTION|OWNER|YEAR)\}\}' -- ':!.github/template' ':!.github/workflows/init.yml' || rc=$?
+case "$rc" in
+  0) echo "::error::placeholders left from the template (see above)"; exit 1 ;;
+  1) ;;
+  *) echo "lint: git grep failed ($rc)" >&2; exit "$rc" ;;
+esac
+
+# Add the project's linters here.
+echo "lint: ok"

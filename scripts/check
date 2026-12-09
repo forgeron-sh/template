@@ -1,15 +1,8 @@
 #!/usr/bin/env sh
-# The one entry point of the checks: CI runs it, and so do you before a pull request.
-# Add the project's own checks below (cargo fmt --check, bun run check, …).
+# Everything CI checks, in one command: lint, test, then build. The pre-push hook runs it.
 set -eu
-
-# The template's placeholders must all be filled.
-rc=0
-git grep -nE '\{\{(PROJECT_NAME|DESCRIPTION|OWNER|YEAR)\}\}' -- ':!.github/template' ':!.github/workflows/init.yml' || rc=$?
-case "$rc" in
-  0) echo "check: placeholders left from the template (see above)" >&2; exit 1 ;;
-  1) ;;
-  *) echo "check: git grep failed ($rc)" >&2; exit "$rc" ;;
-esac
-
+cd "$(dirname "$0")/.."
+./scripts/lint
+./scripts/test
+./scripts/build
 echo "check: ok"
