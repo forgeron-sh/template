@@ -29,7 +29,8 @@ jobs:
         run: |
           DESCRIPTION="$(gh api "repos/$OWNER/$NAME" --jq '.description // ""')"
           [ -n "$DESCRIPTION" ] || DESCRIPTION="One sentence that says what $NAME is for."
-          export OWNER NAME DESCRIPTION YEAR="$(date +%Y)"
+          YEAR="$(date +%Y)"
+          export OWNER NAME DESCRIPTION YEAR
           python3 - <<'PY'
           import os, pathlib
           values = {"{{OWNER}}": os.environ["OWNER"], "{{PROJECT_NAME}}": os.environ["NAME"],
