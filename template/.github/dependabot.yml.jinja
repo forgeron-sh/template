@@ -1,0 +1,33 @@
+# Keeps the actions{% if ts %}, the packages{% endif %}{% if rust %}, the crates{% endif %} up to date. Security alerts and updates are turned on
+# in the repository's settings (scripts/github-settings).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    # A new version waits a week before it is proposed: time for a compromised release to be caught.
+    cooldown:
+      default-days: 7
+{%- if ts %}
+  - package-ecosystem: bun
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+{%- endif %}
+{%- if rust %}
+  - package-ecosystem: cargo
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+{%- endif %}

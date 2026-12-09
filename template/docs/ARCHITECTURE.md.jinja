@@ -1,0 +1,41 @@
+# Architecture
+
+## Overview
+
+The parts of {{ project_name }} and how they depend on each other.
+
+## Layout
+
+| Path | What it holds |
+| --- | --- |
+{%- if cloudflare %}
+| `apps/worker/` | The Cloudflare Worker: `wrangler.jsonc`, the entry `src/index.ts`, the Hono routes `src/app.ts`. |
+{%- endif %}
+{%- if ts %}
+| `packages/core/` | The domain, free of any runtime: the first package to replace with real code. |
+| `packages/tsconfig/` | The compiler options every project extends. |
+| `.moon/` | The workspace (projects), the toolchains and the tasks every project inherits (`typecheck`). |
+{%- endif %}
+{%- if rust %}
+| `crates/{{ project_name }}/` | The crate: the library (`src/lib.rs`) and its command line (`src/main.rs`). |
+| `Cargo.toml` | The workspace: members, pinned dependencies, lints. |
+{%- endif %}
+| `docs/` | The documentation. |
+| `scripts/` | `setup` prepares a clone; `lint`, `test` and `build` are the steps of the CI; `check` runs them all; `banner.py` draws the README banner; `github-settings` sets the repository's protections. |
+| `.prototools` | The pinned versions of the tools, installed by proto. |
+| `.github/` | CI, security analyses, releases, issue forms and pull request templates. |
+| `.pre-commit-config.yaml` | The git hooks, run locally and in CI. |
+| `.copier-answers.yml` | The answers this repository was made from; `copier update` reads them. |
+
+## Rules
+{%- if ts %}
+
+- `packages/*` never import {% if cloudflare %}`apps/*`; apps never import each other; the Worker imports no Node module{% else %}an app{% endif %}: `.dependency-cruiser.cjs` checks it (`bun run deps`).
+- A project imports only the packages its `package.json` declares.
+{%- elif rust %}
+
+- Dependencies are declared once, pinned, in `[workspace.dependencies]`; `deny.toml` lists the accepted licences and sources.
+{%- else %}
+
+The dependency rules between the parts, and how they are checked.
+{%- endif %}

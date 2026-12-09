@@ -4,47 +4,67 @@
 
 <p align="center">
   <strong>The starting point of a Forgeron repository.</strong><br />
-  <sub>README, community files, CI, release-ready layout and the Nanofactory method, whatever the language.</sub>
+  <sub>A Copier template: answer a few questions, get a repository with its CI, its hooks, its protections and a working skeleton.</sub>
 </p>
 
 <p align="center">
-  <a href="docs/README.md">Docs</a> ·
-  <a href="docs/ARCHITECTURE.md">Architecture</a> ·
-  <a href="https://github.com/forgeron-sh/template/generate">Use this template</a>
+  <a href="https://github.com/forgeron-sh/template/actions/workflows/ci.yml"><img src="https://github.com/forgeron-sh/template/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://github.com/forgeron-sh/template/releases"><img src="https://img.shields.io/github/v/release/forgeron-sh/template?style=flat-square&labelColor=0a0a0a&color=2e2e2e&label=version" alt="Version" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/forgeron-sh/template?style=flat-square&labelColor=0a0a0a&color=2e2e2e" alt="License" /></a>
 </p>
 
 ## Start a project
 
-1. **Use this template** (or `gh repo create <owner>/<name> --template forgeron-sh/template --private`), and give the repository a description: it becomes the bold line of the README.
-2. The `Init` workflow runs on the first push. It fills `README.md`, `CONTRIBUTING.md`, `SECURITY.md`, `SUPPORT.md`, `AGENTS.md`, `CHANGELOG.md`, `CODEOWNERS` and the issue form config from `.github/template/`, draws the banner from the repository's name, and commits.
-3. Then, by hand: run `./scripts/setup`, allow GitHub Actions to create pull requests (Settings, Actions, General) for release-please, require the checks `ci-ok` and `conventional` on `main` (a ruleset), delete `.github/workflows/init.yml` (the workflow token may not touch workflow files), pin the project's tools in `.prototools`, fill `scripts/lint`, `scripts/test` and `scripts/build`, turn on private vulnerability reporting, and fill `nanofactory.toml` with the skill `nf-setup`.
+**With Claude** (recommended): open a Claude Code session with this repository and say what you want to build, or run the skill `new-project`. It asks what the project is for, proposes a name, a description and the answers below, shows the plan, then renders the project, checks it, commits it and, if you ask, creates the GitHub repository and sets its protections.
 
-## What is inside
+**By hand**, with [Copier](https://copier.readthedocs.io) 9.19.1 or later:
+
+```bash
+uvx copier@9.19.1 copy --trust gh:forgeron-sh/template my-project
+```
+
+`--trust` lets the template run its tasks: draw the banner, `bun install` or `cargo generate-lockfile`. Then, in the project:
+
+```bash
+git init -b main && ./scripts/setup && ./scripts/check
+```
+
+Once the repository is on GitHub, its owner runs `./scripts/github-settings` once: squash merges only, `main` protected (`ci-ok` and `conventional` required), release tags protected, secret scanning, Dependabot alerts, private vulnerability reporting.
+
+## The questions
+
+| Question | Choices |
+| --- | --- |
+| `project_name`, `description`, `owner` | The repository's name (kebab-case), its one sentence, its GitHub owner. |
+| `preset` | `base`: any language, scripts to fill. `ts-monorepo`: Bun, moon, TypeScript, oxlint, oxfmt, vitest, knip, dependency-cruiser, as in Stackforge and Linear. `cloudflare`: the TypeScript monorepo with a Worker (Hono, Wrangler). `rust`: a Cargo workspace with one crate, strict lints, nextest and cargo-deny. |
+| `method` | `nanofactory` (`.nanofactory/`, the `nf-*` skills, `nanofactory.toml`) or `none`. Minifactory is listed and not available yet. |
+| `license` | `Apache-2.0` or `MIT`. |
+| `updates` | `renovate` (actions by digest, packages, pre-commit hooks, the versions of `.prototools` and of the workflows; minor and patch merged once `ci-ok` is green) or `dependabot`. |
+| `release` | release-please: a release pull request, then a tag and a GitHub release. |
+
+Every project gets: the README with its banner, the community files, issue forms and pull request templates, the git hooks (pre-commit), proto, the CI (hooks, lint, test, build, secret scan of the history, dependency review, `ci-ok`), CodeQL, OpenSSF Scorecard, Harden-Runner on every job, and `.copier-answers.yml`.
+
+## Update a project
+
+A project keeps its answers in `.copier-answers.yml`. In the project, on a branch:
+
+```bash
+uvx copier@9.19.1 update --trust --defaults
+```
+
+brings the template's latest release, merged with the project's own changes; `--data updates=dependabot` changes an answer at the same time. The project's skill `template` does it and resolves the conflicts.
+
+## Work on the template
 
 | Path | What it holds |
 | --- | --- |
-| `.github/template/` | The files the `Init` workflow fills with the name, description and owner. |
-| `.github/workflows/ci.yml` | In parallel: hooks, lint, test, build and the secret scan of the whole history, the dependency review of a pull request (vulnerabilities, GPL-family licences), then `ci-ok`, the one check to require. Harden-Runner in audit mode on every job of every workflow. Least privilege per job, actions pinned by SHA, no persisted credentials, documentation-only pull requests skip lint, test and build, a new push cancels the running checks, results in the job summary, test reports and `dist/` kept as artifacts. |
-| `.github/workflows/` | `release-please.yml` the releases (with an attested publish job to uncomment), `pr-title.yml` the Conventional Commit title, `init.yml` the initialisation of a new copy, `codeql.yml` the static analysis (the workflows; a project adds its languages), `scorecard.yml` the OpenSSF Scorecard grade and badge. Dependency review, CodeQL and Scorecard need a public repository, or GitHub Advanced Security for the first two. |
-| `.github/actions/run/` | Runs `scripts/<name>` with its output folded, its result and duration in the job summary, the end of its output there on failure. |
-| `.github/scripts/junit-summary.py` | Turns the JUnit reports of `reports/` into the job summary and annotations on the failing lines. |
-| `.github/zizmor.yml` | The security audit of the workflows (zizmor, a pre-commit hook). |
-| `.github/` | Issue forms (bug, feature, documentation, question), a pull request template per kind of change (`PULL_REQUEST_TEMPLATE/`), Dependabot for the actions. |
-| `.github/actions/setup/` | Installs proto and the tools of `.prototools`, with a cache: every job that needs the toolchain calls it. |
-| `.prototools` | The exact versions of the project's tools (node, bun, go, python, moon…), installed by proto locally and in CI. |
-| `scripts/setup` | Prepares a clone: `proto install`, then `pre-commit install`. |
-| `.gitleaks.toml` | The rules of the secret scan, and where its false positives are declared. |
-| `.claude/` | A Claude Code session hook that runs `scripts/setup` in cloud sessions, and the Nanofactory skills. |
-| `.pre-commit-config.yaml` | Git hooks: file hygiene, secrets (gitleaks), `.editorconfig`, spelling (typos), Markdown, workflows (actionlint, zizmor), Conventional Commits, `./scripts/check` before a push. |
-| `release-please-config.json` | Releases from Conventional Commits: version, changelog, tag, GitHub release. |
-| `assets/` | The banner, drawn by `scripts/banner.py <name>` (Python, standard library only). |
-| `docs/` | Skeletons of the white paper and the architecture. |
-| `scripts/lint`, `scripts/test`, `scripts/build` | The project's steps, one script each: the CI runs them in parallel jobs, `scripts/check` one after the other. Tests write JUnit reports to `reports/`, the build its output to `dist/`. |
-| `scripts/check` | Everything the CI checks, in one command (and the pre-push hook). |
-| `.nanofactory/`, `.claude/skills/nf-*`, `nanofactory.toml` | The Nanofactory method, a copy of layer 0.4.0 (`forgeron-sh/nanofactory`): the work lives in Linear. |
-| `LICENSE`, `CODE_OF_CONDUCT.md` | Apache-2.0 and the code of conduct. |
+| `copier.yml` | The questions, the computed values, the files each answer leaves out, the tasks. |
+| `template/` | What Copier renders. A `.jinja` file is rendered, the others are copied. |
+| `tests/render.py` | Renders each case (`list` shows them) and checks the result: no template syntax left, the preset's files present and no other preset's, scripts executable. `run` also runs the hooks and `scripts/check` of each project. |
+| `.claude/skills/new-project/` | The skill that interviews and renders a new project. |
+| `.github/workflows/ci.yml` | The hooks of this repository, then every case rendered and checked with its own setup action, hooks and `scripts/check`, then `ci-ok`. |
 
-The banner of a project is redrawn any time with `python3 scripts/banner.py <name>`.
+A change to `template/` is done when `python3 tests/render.py run --dirty` passes for the cases it touches; the CI runs them all. A release of this repository (release-please) is the version projects update to.
 
 ## License
 

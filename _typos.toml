@@ -3,4 +3,4 @@
 iy = "iy"
 
 [files]
-extend-exclude = ["LICENSE"]
+extend-exclude = ["LICENSE", "bun.lock", "Cargo.lock"]

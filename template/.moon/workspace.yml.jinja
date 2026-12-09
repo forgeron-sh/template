@@ -1,0 +1,12 @@
+$schema: "https://moonrepo.dev/schemas/workspace.json"
+
+projects:
+  globs:
+{%- if cloudflare %}
+    - "apps/*"
+{%- endif %}
+    - "packages/*"
+
+vcs:
+  client: "git"
+  defaultBranch: "main"

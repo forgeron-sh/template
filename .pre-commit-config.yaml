@@ -4,7 +4,8 @@
 default_install_hook_types: [pre-commit, commit-msg, pre-push]
 default_stages: [pre-commit]
 # Copies of the Nanofactory layer (updated from forgeron-sh/nanofactory) and generated files.
-exclude: ^(\.nanofactory/|\.claude/skills/nf-|assets/banner\.)
+# template/ is checked by rendering it (tests/render.py): each project runs these hooks itself.
+exclude: ^(template/|assets/banner\.)
 
 repos:
   # Hygiene of every file.
@@ -76,14 +77,3 @@ repos:
     hooks:
       - id: conventional-pre-commit
         stages: [commit-msg]
-
-  # Before a push: the project's own checks.
-  - repo: local
-    hooks:
-      - id: check
-        name: scripts/check
-        entry: ./scripts/check
-        language: system
-        pass_filenames: false
-        always_run: true
-        stages: [pre-push]
