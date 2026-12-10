@@ -30,10 +30,12 @@ before a push. The CI runs the same hooks: skipping them locally only delays the
 
 ## Releases
 
-release-please keeps a release pull request open from the commits on `main`: `feat` bumps the
-minor version, `fix` the patch, `feat!` or `BREAKING CHANGE` the major (the minor while the
-version is below 1.0). Merging that pull request writes `CHANGELOG.md` and `version.txt`, tags
-the version and publishes the GitHub release.
+A release is made by hand, when there is something to release: the workflow `Release`, from the
+Actions tab or `gh workflow run release.yml -f version=1.2.3`. It checks that `ci-ok` is green on
+`main` and that the version is above the last one, tags `main` and publishes the GitHub release,
+its notes generated from the pull requests merged since. The number follows the commits since the
+last release: `feat` bumps the minor version, `fix` the patch, `feat!` or `BREAKING CHANGE` the
+major (the minor while the version is below 1.0). The release notes are the changelog.
 
 Pin exact versions and commit the lockfile. No dependency under GPL, AGPL or LGPL. Never
 commit a secret: if you did, rotate it first. A vulnerability is reported as `SECURITY.md`

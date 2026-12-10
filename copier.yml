@@ -27,9 +27,7 @@ _exclude:
   - "{% if not rust %}.config{% endif %}"
   - "{% if updates != 'renovate' %}renovate.json{% endif %}"
   - "{% if updates != 'dependabot' %}.github/dependabot.yml{% endif %}"
-  - "{% if not release %}release-please-config.json{% endif %}"
-  - "{% if not release %}.release-please-manifest.json{% endif %}"
-  - "{% if not release %}.github/workflows/release-please.yml{% endif %}"
+  - "{% if not release %}.github/workflows/release.yml{% endif %}"
   - "{% if license != 'Apache-2.0' %}LICENSE{% endif %}"
   - "{% if license != 'MIT' %}LICENSE-MIT{% endif %}"
 
@@ -122,7 +120,7 @@ year:
 
 release:
   type: bool
-  help: Releases with release-please (a release pull request, then a tag and a GitHub release)
+  help: Releases by hand (a workflow run tags main and publishes the GitHub release)
   default: true
 
 # Computed: never asked.
