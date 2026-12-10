@@ -57,7 +57,7 @@ git init -b main          # skip in a clone
 
 If a step fails, it is the template's fault, not the project's: report it to the owner with the error, fix it in this repository on a branch (a `fix:` commit, with the case of `tests/cases/` rendered and checked as the template's `README.md` shows), and render again. Do not patch the generated project by hand.
 
-Then write the owner's goal into the project: the `## About` paragraph of `README.md` and the opening of `docs/white-paper.md`, from what they said in step 1, in their terms. Commit everything on `main` as `chore: initialise <name> from forgeronsh/template`.
+Then write the owner's goal into the project: the `## About` paragraph of `README.md` and the opening of `docs/white-paper.md` (with `method = nanofactory`, the `Identity` section of the team's Linear document `Product` instead: such a project has no `docs/`), from what they said in step 1, in their terms. Commit everything on `main` as `chore: initialise <name> from forgeronsh/template`.
 
 ## 5. Publish, only if asked
 

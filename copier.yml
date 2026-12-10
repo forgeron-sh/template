@@ -30,6 +30,8 @@ _exclude:
   - "{% if not release %}.github/workflows/release.yml{% endif %}"
   - "{% if license != 'Apache-2.0' %}LICENSE{% endif %}"
   - "{% if license != 'MIT' %}LICENSE-MIT{% endif %}"
+  # With Nanofactory, the product, the architecture and every record of the work are Linear documents (NF-45).
+  - "{% if method == 'nanofactory' %}docs{% endif %}"
 
 _tasks:
   - command: python3 scripts/banner.py "{{ project_name }}"
