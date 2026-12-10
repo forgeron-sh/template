@@ -4,7 +4,7 @@
 default_install_hook_types: [pre-commit, commit-msg, pre-push]
 default_stages: [pre-commit]
 # The rendered project's files and generated files.
-# template/ is checked by rendering it (tests/render.py): each project runs these hooks itself.
+# template/ is checked by rendering it (tests/cases/, in CI): each project runs these hooks itself.
 exclude: ^(template/|assets/banner\.)
 
 repos:

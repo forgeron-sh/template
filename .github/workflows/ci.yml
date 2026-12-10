@@ -1,4 +1,4 @@
-# The checks of the template: its own hooks, then every case of tests/render.py rendered and
+# The checks of the template: its own hooks, then every case of tests/cases/ rendered and
 # checked as a project would be, with the project's own setup action, hooks and scripts/check.
 # `ci-ok` waits for all of them and is the one check to require.
 name: CI
@@ -53,7 +53,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # python3 tests/render.py list
+        # one per answers file of tests/cases/
         case: [base, base-minimal, ts, cloudflare, rust]
     env:
       CASE: ${{ matrix.case }}
@@ -79,9 +79,33 @@ jobs:
         # renovate: datasource=npm depName=bun
         run: proto install bun 1.4.4 --pin global
       - name: Render
-        run: python3 tests/render.py render "$CASE" project
-      - name: Verify
-        run: python3 tests/render.py verify project
+        # The committed template (HEAD), with the case's answers and the defaults for the rest.
+        # moon and a few hooks need a commit; the hooks run later, on every file.
+        run: |
+          copier copy --trust --defaults --quiet --vcs-ref HEAD --data-file "tests/cases/$CASE.yml" . project
+          git -C project init --quiet --initial-branch main
+          git -C project add --all
+          git -C project -c user.name=template -c user.email=template@example.invalid \
+            commit --quiet --no-verify -m "chore: render the template"
+      - name: Nothing left of the template, nothing copied of Nanofactory
+        working-directory: project
+        run: |
+          fail=0
+          if git ls-files | grep '\.jinja$'; then echo "::error::unrendered files"; fail=1; fi
+          # A GitHub expression (braces after a dollar sign) is not template syntax.
+          if git grep -nIE '(^|[^$])\{\{|\{%|%\}' -- ':!assets'; then echo "::error::template syntax left"; fail=1; fi
+          if git ls-files | grep -E '^(\.nanofactory/|nanofactory\.toml$|\.claude/skills/nf-)'; then
+            echo "::error::a copy of the Nanofactory method"; fail=1
+          fi
+          plugin=no section=no
+          grep -q '"nanofactory@nanofactory"' .claude/settings.json && plugin=yes
+          grep -q '^## Work method: Nanofactory$' AGENTS.md && section=yes
+          want=no
+          grep -q '^method: nanofactory$' .copier-answers.yml && want=yes
+          if [ "$plugin" != "$want" ] || [ "$section" != "$want" ]; then
+            echo "::error::method nanofactory: $want, plugin declared: $plugin, AGENTS.md section: $section"; fail=1
+          fi
+          exit "$fail"
       # From here on, the project as its own CI would see it.
       - uses: ./project/.github/actions/setup
         with:

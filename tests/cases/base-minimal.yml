@@ -1,0 +1,6 @@
+project_name: demo-base-minimal
+preset: base
+method: none
+license: MIT
+updates: dependabot
+release: false
