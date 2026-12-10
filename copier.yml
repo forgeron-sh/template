@@ -1,0 +1,144 @@
+# The questions a new project answers. `copier copy gh:forgeronsh/template <folder>` asks them;
+# the skill `new-project` (.claude/skills/) asks them in conversation and passes the answers
+# with --data. The answers are kept in `.copier-answers.yml`, which `copier update` reads.
+_min_copier_version: "9.19.1"
+_subdirectory: template
+_templates_suffix: .jinja
+_answers_file: .copier-answers.yml
+
+# Files of a preset or a module that the answers do not ask for.
+_exclude:
+  - "{% if not ts %}package.json{% endif %}"
+  - "{% if not ts %}tsconfig.json{% endif %}"
+  - "{% if not ts %}.moon{% endif %}"
+  - "{% if not ts %}.oxlintrc.json{% endif %}"
+  - "{% if not ts %}.oxfmtrc.json{% endif %}"
+  - "{% if not ts %}knip.json{% endif %}"
+  - "{% if not ts %}vitest.config.ts{% endif %}"
+  - "{% if not ts %}.dependency-cruiser.cjs{% endif %}"
+  - "{% if not ts %}packages{% endif %}"
+  - "{% if not cloudflare %}apps{% endif %}"
+  - "{% if not rust %}Cargo.toml{% endif %}"
+  - "{% if not rust %}rust-toolchain.toml{% endif %}"
+  - "{% if not rust %}rustfmt.toml{% endif %}"
+  - "{% if not rust %}clippy.toml{% endif %}"
+  - "{% if not rust %}deny.toml{% endif %}"
+  - "{% if not rust %}crates{% endif %}"
+  - "{% if not rust %}.config{% endif %}"
+  - "{% if updates != 'renovate' %}renovate.json{% endif %}"
+  - "{% if updates != 'dependabot' %}.github/dependabot.yml{% endif %}"
+  - "{% if not release %}release-please-config.json{% endif %}"
+  - "{% if not release %}.release-please-manifest.json{% endif %}"
+  - "{% if not release %}.github/workflows/release-please.yml{% endif %}"
+  - "{% if license != 'Apache-2.0' %}LICENSE{% endif %}"
+  - "{% if license != 'MIT' %}LICENSE-MIT{% endif %}"
+
+_tasks:
+  - command: python3 scripts/banner.py "{{ project_name }}"
+  - command: "{% if license == 'MIT' %}mv LICENSE-MIT LICENSE{% else %}true{% endif %}"
+  - command: "{% if ts %}bun install{% else %}true{% endif %}"
+  - command: "{% if rust %}cargo generate-lockfile --quiet{% else %}true{% endif %}"
+
+project_name:
+  type: str
+  help: The repository's name, in kebab-case (my-project)
+  default: "{{ _copier_conf.dst_path | basename }}"
+  validator: >-
+    {% if not (project_name | regex_search('^[a-z][a-z0-9]*(-[a-z0-9]+)*$')) %}
+    kebab-case: lowercase letters, digits and single hyphens, starting with a letter
+    {% endif %}
+
+description:
+  type: str
+  help: One sentence that says what the project is for
+  default: "One sentence that says what {{ project_name }} is for."
+
+owner:
+  type: str
+  help: The GitHub owner (organisation or user)
+  default: forgeronsh
+
+preset:
+  type: str
+  help: The starting point
+  choices:
+    "Base: any language, scripts to fill": base
+    "TypeScript: Bun, moon, oxlint, oxfmt, vitest, knip, dependency-cruiser": ts
+    "Cloudflare: the TypeScript preset with a Worker (Hono, Wrangler)": cloudflare
+    "Rust: a Cargo workspace, a core library and a command line": rust
+  default: base
+
+method:
+  type: str
+  help: How the work is planned and recorded
+  choices:
+    "Nanofactory (work in Linear: tickets, deliveries, decisions; a Claude Code plugin)": nanofactory
+    "None": none
+    "Minifactory (not available yet)":
+      value: minifactory
+      validator: Minifactory is not available in the template yet
+  default: nanofactory
+
+linear_workspace:
+  type: str
+  help: The URL key of the Linear workspace where the work lives
+  default: forgeronsh
+  when: "{{ method == 'nanofactory' }}"
+  validator: >-
+    {% if not (linear_workspace | regex_search('^[a-z0-9][a-z0-9-]*$')) %}
+    lower-case letters, digits and hyphens
+    {% endif %}
+
+linear_team:
+  type: str
+  help: The key of this repository's Linear team (nf-setup creates it if it does not exist)
+  default: "{{ (project_name | replace('-', ''))[:3] | upper }}"
+  when: "{{ method == 'nanofactory' }}"
+  validator: >-
+    {% if not (linear_team | regex_search('^[A-Z][A-Z0-9]{0,6}$')) %}
+    upper-case letters and digits, 1 to 7, starting with a letter
+    {% endif %}
+
+license:
+  type: str
+  help: The licence
+  choices:
+    Apache-2.0: Apache-2.0
+    MIT: MIT
+  default: Apache-2.0
+
+updates:
+  type: str
+  help: Who opens the pull requests that update dependencies
+  choices:
+    "Renovate (actions, packages, pre-commit hooks, versions in .prototools and workflows)": renovate
+    "Dependabot (actions and packages)": dependabot
+  default: renovate
+
+year:
+  type: str
+  help: The copyright year (kept in the answers, so that an update does not change it)
+  default: "{{ '%Y' | strftime }}"
+
+release:
+  type: bool
+  help: Releases with release-please (a release pull request, then a tag and a GitHub release)
+  default: true
+
+# Computed: never asked.
+ts:
+  type: bool
+  default: "{{ preset in ['ts', 'cloudflare'] }}"
+  when: false
+cloudflare:
+  type: bool
+  default: "{{ preset == 'cloudflare' }}"
+  when: false
+rust:
+  type: bool
+  default: "{{ preset == 'rust' }}"
+  when: false
+crate:
+  type: str
+  default: "{{ project_name | replace('-', '_') }}"
+  when: false

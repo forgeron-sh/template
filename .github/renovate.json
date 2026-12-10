@@ -1,0 +1,47 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
+  "rangeStrategy": "pin",
+  "minimumReleaseAge": "7 days",
+  "packageRules": [
+    {
+      "description": "One pull request for the actions, here and in template/",
+      "matchManagers": ["github-actions"],
+      "groupName": "GitHub Actions"
+    },
+    {
+      "description": "One pull request for the versions a TypeScript project starts with",
+      "matchFileNames": ["template/**/package.json.jinja"],
+      "groupName": "TypeScript preset"
+    }
+  ],
+  "github-actions": {
+    "managerFilePatterns": ["/(^|/)\\.github/(workflows|actions/[^/]+)/[^/]+\\.ya?ml(\\.jinja)?$/"]
+  },
+  "pre-commit": {
+    "enabled": true,
+    "managerFilePatterns": ["/(^|/)\\.pre-commit-config\\.yaml(\\.jinja)?$/"]
+  },
+  "customManagers": [
+    {
+      "description": "Versions marked with a `renovate:` comment on the line above, here and in template/",
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/(^|/)\\.prototools(\\.jinja)?$/",
+        "/(^|/)\\.moon/toolchains\\.yml$/",
+        "/(^|/)\\.github/.+\\.ya?ml(\\.jinja)?$/",
+        "/(^|/)\\.claude/hooks/.+\\.sh$/"
+      ],
+      "matchStrings": [
+        "renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)( extractVersion=(?<extractVersion>\\S+))?\\n[^\\n]*?(?<currentValue>\\d+\\.\\d+\\.\\d+)"
+      ]
+    },
+    {
+      "description": "The packages of the TypeScript and Cloudflare presets (package.json.jinja)",
+      "customType": "regex",
+      "managerFilePatterns": ["/^template/.*package\\.json\\.jinja$/"],
+      "matchStrings": ["\"(?<depName>(@[a-z0-9-]+/)?[a-z0-9.-]+)\": \"(?<currentValue>\\d+\\.\\d+\\.\\d+)\""],
+      "datasourceTemplate": "npm"
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+# The checks of the template: its own hooks, then every case of tests/render.py rendered and
+# checked as a project would be, with the project's own setup action, hooks and scripts/check.
+# `ci-ok` waits for all of them and is the one check to require.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  merge_group:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  hooks:
+    name: hooks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/pre-commit
+          key: pre-commit-${{ runner.os }}-${{ hashFiles('.pre-commit-config.yaml') }}
+      # renovate: datasource=pypi depName=pre-commit
+      - run: pip install pre-commit==4.7.0
+      - name: pre-commit
+        env:
+          SKIP: no-commit-to-branch
+        run: pre-commit run --all-files --show-diff-on-failure --color never
+
+  cases:
+    name: case (${{ matrix.case }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        # python3 tests/render.py list
+        case: [base, base-minimal, ts, cloudflare, rust]
+    env:
+      CASE: ${{ matrix.case }}
+    steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      # Copier, and Bun for the render's `bun install` (the project's own setup action, which
+      # installs its tools, can only run once the project exists).
+      # renovate: datasource=pypi depName=copier
+      - run: pip install copier==9.19.1 pre-commit==4.7.0
+      - uses: moonrepo/setup-toolchain@966619d7b96f9e64b8b672ae3e1f70dc3aeb6dfc # v0.6.5
+        with:
+          # renovate: datasource=github-releases depName=moonrepo/proto extractVersion=^v(?<version>.+)$
+          proto-version: "0.64.2"
+      - name: Bun for the render's tasks
+        # renovate: datasource=npm depName=bun
+        run: proto install bun 1.4.4 --pin global
+      - name: Render
+        run: python3 tests/render.py render "$CASE" project
+      - name: Verify
+        run: python3 tests/render.py verify project
+      # From here on, the project as its own CI would see it.
+      - uses: ./project/.github/actions/setup
+        with:
+          path: project
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/pre-commit
+          key: pre-commit-${{ runner.os }}-${{ matrix.case }}-${{ hashFiles('template/.pre-commit-config.yaml.jinja') }}
+      - name: The project's hooks
+        working-directory: project
+        env:
+          SKIP: no-commit-to-branch
+        run: pre-commit run --all-files --show-diff-on-failure --color never
+      - name: The project's check
+        working-directory: project
+        run: ./scripts/check
+      - name: Report
+        if: ${{ !cancelled() }}
+        working-directory: project
+        run: python3 .github/scripts/junit-summary.py
+
+  dependencies:
+    name: dependencies
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          fail-on-severity: moderate
+          deny-licenses: >-
+            GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later,
+            AGPL-3.0-only, AGPL-3.0-or-later,
+            LGPL-2.0-only, LGPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later,
+            LGPL-3.0-only, LGPL-3.0-or-later
+
+  ci-ok:
+    name: ci-ok
+    needs: [hooks, cases, dependencies]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Every job passed or was skipped on purpose
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: |
+          python3 - <<'PY'
+          import json, os, sys
+          needs = json.loads(os.environ["NEEDS"])
+          icons = {"success": "✅", "skipped": "⏭️", "failure": "❌", "cancelled": "🚫"}
+          rows = [f"| {name} | {icons.get(job['result'], '?')} {job['result']} |" for name, job in needs.items()]
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
+              out.write("### CI\n\n| Job | Result |\n| --- | --- |\n" + "\n".join(rows) + "\n")
+          bad = [name for name, job in needs.items() if job["result"] in ("failure", "cancelled")]
+          if bad:
+              print(f"::error title=ci-ok::failed or cancelled: {', '.join(bad)}")
+              sys.exit(1)
+          PY

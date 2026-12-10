@@ -1,0 +1,21 @@
+{
+  "name": "@{{ project_name }}/worker",
+  "version": "0.0.0",
+  "private": true,
+  "license": "{{ license }}",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "types": "wrangler types --check"
+  },
+  "dependencies": {
+    "@{{ project_name }}/core": "workspace:*",
+    "hono": "4.13.16"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261110.1",
+    "@{{ project_name }}/tsconfig": "workspace:*",
+    "wrangler": "4.160.0"
+  }
+}
