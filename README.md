@@ -42,7 +42,7 @@ Once the repository is on GitHub, its owner runs `./scripts/github-settings` onc
 | `updates` | `renovate` (actions by digest, packages, pre-commit hooks, the versions of `.prototools` and of the workflows; minor and patch merged once `ci-ok` is green) or `dependabot`. |
 | `release` | Releases by hand: the workflow `Release` checks `ci-ok` and the number, tags `main` and publishes the GitHub release with generated notes. No release pull request, no changelog file. |
 
-Every project gets: the README with its banner, the community files, issue forms and pull request templates, the git hooks (pre-commit), proto, the CI (hooks, lint, test, build, secret scan of the history, dependency review, `ci-ok`), CodeQL, OpenSSF Scorecard, Harden-Runner on every job, and `.copier-answers.yml`.
+Every project gets: the README with its banner, the community files, issue forms and pull request templates, the git hooks (pre-commit), proto, the CI (hooks, lint, test, build, secret scan of the history, dependency review with its register of allowed licences and exceptions in `.github/dependency-review-config.yml`, `ci-ok`), CodeQL, OpenSSF Scorecard, Harden-Runner on every job, and `.copier-answers.yml`.
 
 ## Update a project
 
