@@ -60,11 +60,17 @@ brings the template's latest release, merged with the project's own changes; `--
 | --- | --- |
 | `copier.yml` | The questions, the computed values, the files each answer leaves out, the tasks. |
 | `template/` | What Copier renders. A `.jinja` file is rendered, the others are copied. |
-| `tests/render.py` | Renders each case (`list` shows them) and checks the result: no template syntax left, the preset's files present and no other preset's, scripts executable. `run` also runs the hooks and `scripts/check` of each project. |
+| `tests/cases/` | The test cases: one Copier answers file each; the answers left out take their defaults. |
 | `.claude/skills/new-project/` | The skill that interviews and renders a new project. |
-| `.github/workflows/ci.yml` | The hooks of this repository, then every case rendered and checked with its own setup action, hooks and `scripts/check`, then `ci-ok`. |
+| `.github/workflows/ci.yml` | The hooks of this repository, then every case rendered, checked for template syntax left and for the Nanofactory answer, and run with its own setup action, hooks and `scripts/check`; then `ci-ok`. |
 
-A change to `template/` is done when `python3 tests/render.py run --dirty` passes for the cases it touches; the CI runs them all. A release of this repository (release-please) is the version projects update to.
+A change to `template/` is done when the cases it touches render and pass their own checks; the CI runs them all. To try one by hand (here `ts`), with proto, pre-commit, Bun and Rust installed, render the working tree into a fresh folder:
+
+```bash
+uvx copier@9.19.1 copy --trust --defaults --data-file tests/cases/ts.yml . /tmp/demo-ts
+```
+
+Then, in `/tmp/demo-ts`: `git init`, a first commit, `./scripts/setup`, `pre-commit run --all-files` and `./scripts/check`. A release of this repository (release-please) is the version projects update to.
 
 ## License
 
