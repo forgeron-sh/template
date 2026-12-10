@@ -7,7 +7,6 @@
   "trailingComma": "all",
   "ignorePatterns": [
     "bun.lock",
-    "CHANGELOG.md",
     "**/dist/**",
     "**/.wrangler/**",
     ".copier-answers.yml",

@@ -40,7 +40,7 @@ Once the repository is on GitHub, its owner runs `./scripts/github-settings` onc
 | `method` | `nanofactory` or `none`. Nanofactory is the Claude Code plugin `nanofactory@nanofactory`: the project gets a section of `AGENTS.md` naming the Linear workspace and team (`linear_workspace`, `linear_team`) and the plugin declared in `.claude/settings.json`; nothing of the method is copied. Minifactory is listed and not available yet. |
 | `license` | `Apache-2.0` or `MIT`. |
 | `updates` | `renovate` (actions by digest, packages, pre-commit hooks, the versions of `.prototools` and of the workflows; minor and patch merged once `ci-ok` is green) or `dependabot`. |
-| `release` | release-please: a release pull request, then a tag and a GitHub release. |
+| `release` | Releases by hand: the workflow `Release` checks `ci-ok` and the number, tags `main` and publishes the GitHub release with generated notes. No release pull request, no changelog file. |
 
 Every project gets: the README with its banner, the community files, issue forms and pull request templates, the git hooks (pre-commit), proto, the CI (hooks, lint, test, build, secret scan of the history, dependency review, `ci-ok`), CodeQL, OpenSSF Scorecard, Harden-Runner on every job, and `.copier-answers.yml`.
 
@@ -70,7 +70,7 @@ A change to `template/` is done when the cases it touches render and pass their 
 uvx copier@9.19.1 copy --trust --defaults --data-file tests/cases/ts.yml . /tmp/demo-ts
 ```
 
-Then, in `/tmp/demo-ts`: `git init`, a first commit, `./scripts/setup`, `pre-commit run --all-files` and `./scripts/check`. A release of this repository (release-please) is the version projects update to.
+Then, in `/tmp/demo-ts`: `git init`, a first commit, `./scripts/setup`, `pre-commit run --all-files` and `./scripts/check`. A release of this repository is the version projects update to: run the workflow `Release` (`gh workflow run release.yml -f version=1.2.3`).
 
 ## License
 

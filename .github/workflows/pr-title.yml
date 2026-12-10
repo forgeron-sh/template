@@ -1,5 +1,5 @@
-# Pull requests are squash-merged, so their title becomes the commit that release-please reads:
-# it must be a Conventional Commit (feat:, fix:, docs:, chore:…).
+# Pull requests are squash-merged, so their title becomes the commit on main and the line of the
+# release notes: it must be a Conventional Commit (feat:, fix:, docs:, chore:…).
 name: PR title
 
 on:
