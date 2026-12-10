@@ -8,3 +8,10 @@ This repository is the Copier template of a Forgeron repository: `copier.yml` as
 - Nanofactory is not copied: with `method = nanofactory` the project gets the section of `AGENTS.md` that `forgeronsh/nanofactory` gives in `plugin/reference/METHOD.md` section 2, and the plugin declared in `template/.claude/settings.json.jinja`. When that section changes there, change `template/AGENTS.md.jinja` the same way.
 - Before a commit: `pre-commit run --all-files`, and every case of `tests/cases/` the change touches rendered and checked as `README.md` (Work on the template) shows. No test script: a case is a Copier answers file, and the CI calls Copier and the project's own checks directly.
 - Conventional Commits. A release is made by hand with the workflow `Release`, and its releases are the versions projects update to. No secret.
+
+## Work method: Nanofactory
+
+The work of this repository lives in Linear with the Nanofactory method, from the Claude Code plugin `nanofactory@nanofactory` (`forgeronsh/nanofactory`).
+
+- Linear: workspace `forgeronsh`, team `TPL`.
+- Use the plugin's skills: `nf-run` to work a ticket, `nf-next`, `nf-plan`, `nf-decide`, `nf-bench`, `nf-review`, `nf-orchestrate`, `nf-audit`, `nf-setup`. Without the plugin, read `plugin/reference/METHOD.md` of `forgeronsh/nanofactory` before any work.
