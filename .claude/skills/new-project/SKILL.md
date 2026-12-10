@@ -15,7 +15,9 @@ Ask what the project is for, in their words: what it does, for whom, what it mus
 
 Read `copier.yml` for the current questions and choices; do not rely on this list being complete. Propose, each with one line of reason:
 
-- `project_name`: kebab-case, short, available as a repository name; `description`: one sentence, the bold line of the README; `owner`: `forgeronsh` unless told otherwise.
+- `project_name`: kebab-case, a word or two (24 characters at most), available as a repository name.
+- `description`: one short, neutral, general sentence that says what the project is (80 characters at most). It is the GitHub description and the bold line of the README: no tagline, no colon or second clause, no quotes, no list of features. "Run the tasks of any repository with one command", not "The single entry point to a repository's tasks: X orchestrates…". Copier refuses a description that breaks these rules.
+- `owner`: `forgeronsh` unless told otherwise.
 - `preset`:
   - `cloudflare` for anything served on the web or as an API on Cloudflare (Workers, D1, KV, R2);
   - `ts` for TypeScript libraries, tools or several packages that do not run on Cloudflare;
@@ -63,8 +65,8 @@ Then write the owner's goal into the project: the `## About` paragraph of `READM
 
 Creating a repository and pushing are outward actions: do them only when the owner asked for them in this conversation.
 
-- Create the repository (private unless told otherwise) with the description, add the remote, push `main`.
-- The owner runs `./scripts/github-settings` once, as an admin: the protections of `main` and of the release tags, squash merges, secret scanning, Dependabot alerts. A cloud session usually cannot write repository settings: give the owner the command instead.
+- Create the repository (private unless told otherwise), add the remote, push `main`. Do not copy the description from `.copier-answers.yml` by hand (YAML may quote or fold it): `./scripts/github-settings` sets it from the answer.
+- The owner runs `./scripts/github-settings` once, as an admin: the description, the protections of `main` and of the release tags, squash merges, secret scanning, Dependabot alerts. A cloud session usually cannot write repository settings: give the owner the command instead.
 - With `method = nanofactory`: install the plugin once (`claude plugin marketplace add forgeronsh/nanofactory`, then `claude plugin install nanofactory@nanofactory`), then the skill `nf-setup` creates in Linear what the team lacks.
 - With `updates = renovate`: the Renovate GitHub app must be installed on the repository (or the organisation).
 

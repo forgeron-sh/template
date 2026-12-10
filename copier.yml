@@ -41,17 +41,31 @@ _tasks:
 
 project_name:
   type: str
-  help: The repository's name, in kebab-case (my-project)
+  help: The repository's name, short and in kebab-case (my-project), 24 characters at most
   default: "{{ _copier_conf.dst_path | basename }}"
   validator: >-
     {% if not (project_name | regex_search('^[a-z][a-z0-9]*(-[a-z0-9]+)*$')) %}
     kebab-case: lowercase letters, digits and single hyphens, starting with a letter
+    {% elif project_name | length > 24 %}
+    24 characters at most: a name is a word or two, not a description
     {% endif %}
 
 description:
   type: str
-  help: One sentence that says what the project is for
-  default: "One sentence that says what {{ project_name }} is for."
+  help: >-
+    One short, neutral sentence that says what the project is, 80 characters at most
+    (it is the GitHub description and the bold line of the README)
+  default: "A short sentence that says what {{ project_name }} is."
+  # A description is general and plain: no tagline, no second clause, no quotes. GitHub shows it
+  # as is, and every file that names the project repeats it.
+  validator: >-
+    {% if description | length > 80 %}
+    80 characters at most ({{ description | length }}): say what it is, not how it works
+    {% elif description | regex_search('[:;"\n`]|\s[-–—]\s') %}
+    one plain sentence: no colon, semicolon, dash between clauses, quote or line break
+    {% elif description | regex_search('[.!?]\s+\S') %}
+    one sentence only
+    {% endif %}
 
 owner:
   type: str

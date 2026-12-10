@@ -29,13 +29,13 @@ uvx copier@9.19.1 copy --trust gh:forgeronsh/template my-project
 git init -b main && ./scripts/setup && ./scripts/check
 ```
 
-Once the repository is on GitHub, its owner runs `./scripts/github-settings` once: squash merges only, `main` protected (`ci-ok` and `conventional` required), release tags protected, secret scanning, Dependabot alerts, private vulnerability reporting.
+Once the repository is on GitHub, its owner runs `./scripts/github-settings` once: the description, squash merges only, `main` protected (`ci-ok` and `conventional` required), release tags protected, secret scanning, Dependabot alerts, private vulnerability reporting.
 
 ## The questions
 
 | Question | Choices |
 | --- | --- |
-| `project_name`, `description`, `owner` | The repository's name (kebab-case), its one sentence, its GitHub owner. |
+| `project_name`, `description`, `owner` | The repository's name (kebab-case, 24 characters at most), one short neutral sentence (80 characters at most, the GitHub description), its GitHub owner. |
 | `preset` | `base`: any language, scripts to fill. `ts`: a TypeScript monorepo with Bun, moon, oxlint, oxfmt, vitest, knip, dependency-cruiser, as in Stackforge and Linear. `cloudflare`: the TypeScript preset with a Worker (Hono, Wrangler). `rust`: a Cargo workspace with a core library free of I/O and a command line, strict lints, nextest and cargo-deny. |
 | `method` | `nanofactory` or `none`. Nanofactory is the Claude Code plugin `nanofactory@nanofactory`: the project gets a section of `AGENTS.md` naming the Linear workspace and team (`linear_workspace`, `linear_team`) and the plugin declared in `.claude/settings.json`; nothing of the method is copied, and `docs/` is left out: the product, the architecture and every record of the work are Linear documents (Nanofactory NF-45). Minifactory is listed and not available yet. |
 | `license` | `Apache-2.0` or `MIT`. |
