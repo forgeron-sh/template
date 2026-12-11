@@ -14,7 +14,7 @@ Run `./scripts/check` before every commit: the CI runs the same script, and the 
 ## Where things are
 
 {% if method == 'nanofactory' -%}
-- No `docs/`: the product, the architecture and every other record of the work are Linear documents of team `{{ linear_team }}`.
+- `docs/`, once there is something to put in it: user documentation only, what ships with the product, so that the README stays short. Every record of the work (research, decisions, plans, product, architecture) is a Linear document of team `{{ linear_team }}`, never a file here.
 {% else -%}
 - `docs/` the white paper, the architecture and the rest of the documentation.
 {% endif -%}
