@@ -54,7 +54,7 @@ jobs:
       fail-fast: false
       matrix:
         # one per answers file of tests/cases/
-        case: [base, base-minimal, ts, cloudflare, rust]
+        case: [base, base-minimal, ts, zz-ts, cloudflare, rust]
     env:
       CASE: ${{ matrix.case }}
     steps:

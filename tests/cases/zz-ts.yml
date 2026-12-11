@@ -1,0 +1,3 @@
+# A project whose scope sorts after @moonrepo, where oxfmt orders package.json otherwise (TPL-9).
+project_name: zz-ts
+preset: ts

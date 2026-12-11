@@ -14,8 +14,15 @@
     "hono": "4.13.16"
   },
   "devDependencies": {
+{%- set tsconfig = "@" ~ project_name ~ "/tsconfig" %}
+{#- oxfmt sorts the keys of a package.json by code point: the scope goes where it sorts. #}
+{%- if tsconfig < "@cloudflare/workers-types" %}
+    "{{ tsconfig }}": "workspace:*",
+{%- endif %}
     "@cloudflare/workers-types": "5.20261110.1",
-    "@{{ project_name }}/tsconfig": "workspace:*",
+{%- if tsconfig > "@cloudflare/workers-types" %}
+    "{{ tsconfig }}": "workspace:*",
+{%- endif %}
     "wrangler": "4.160.0"
   }
 }
