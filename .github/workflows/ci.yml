@@ -106,6 +106,20 @@ jobs:
             echo "::error::method nanofactory: $want, plugin declared: $plugin, AGENTS.md section: $section"; fail=1
           fi
           exit "$fail"
+      # Its hooks job runs the same local hooks as below, which need the project's tools
+      # (bun for oxfmt and oxlint, cargo for cargo fmt): it must install them first (TPL-8).
+      - name: The project's hooks job installs its tools
+        working-directory: project
+        run: |
+          python3 - <<'PY'
+          import sys, yaml
+          steps = yaml.safe_load(open(".github/workflows/ci.yml"))["jobs"]["hooks"]["steps"]
+          uses = [step.get("uses", "") for step in steps]
+          run = next(i for i, step in enumerate(steps) if "pre-commit run" in step.get("run", ""))
+          if "./.github/actions/setup" not in uses[:run]:
+              print("::error::the hooks job runs pre-commit without ./.github/actions/setup")
+              sys.exit(1)
+          PY
       # From here on, the project as its own CI would see it.
       - uses: ./project/.github/actions/setup
         with:
