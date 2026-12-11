@@ -136,6 +136,21 @@ jobs:
       - name: The project's check
         working-directory: project
         run: ./scripts/check
+      # The light tier of the project's CI (a pull request into a delivery branch): lint, and
+      # the tests of what changed since the base, here one source file of the preset (TPL-7).
+      - name: The project's light tier
+        working-directory: project
+        env:
+          CHECK_TIER: light
+          CHECK_BASE: HEAD^
+        run: |
+          for file in packages/core/src/index.ts crates/core/src/lib.rs README.md; do
+            if [ -f "$file" ]; then echo "// light tier" >> "$file"; break; fi
+          done
+          git -c user.name=template -c user.email=template@example.invalid \
+            commit --quiet --no-verify --all -m "test: a change for the light tier"
+          ./scripts/lint
+          ./scripts/test
       - name: Report
         if: ${{ !cancelled() }}
         working-directory: project
