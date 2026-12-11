@@ -120,6 +120,24 @@ jobs:
               print("::error::the hooks job runs pre-commit without ./.github/actions/setup")
               sys.exit(1)
           PY
+      # moon compares a pull request with its base branch, absent from a shallow checkout: the
+      # jobs that run moon fetch the parent and name it in MOON_BASE (TPL-10).
+      - name: The project's moon jobs name their base
+        working-directory: project
+        run: |
+          python3 - <<'PY'
+          import sys, yaml
+          jobs = yaml.safe_load(open(".github/workflows/ci.yml"))["jobs"]
+          fail = 0
+          for name in ("lint", "build"):
+              steps = jobs[name]["steps"]
+              checkout = next(s for s in steps if s.get("uses", "").startswith("actions/checkout@"))
+              run = next(s for s in steps if s.get("uses") == "./.github/actions/run")
+              if checkout.get("with", {}).get("fetch-depth") != 2 or "MOON_BASE" not in run.get("env", {}):
+                  print(f"::error::the {name} job runs moon without fetch-depth 2 and MOON_BASE")
+                  fail = 1
+          sys.exit(fail)
+          PY
       # From here on, the project as its own CI would see it.
       - uses: ./project/.github/actions/setup
         with:
