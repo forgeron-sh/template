@@ -23,8 +23,15 @@
     "build": "moon run :build"{% endif %}
   },
   "devDependencies": {
-    "@{{ project_name }}/tsconfig": "workspace:*",
+{%- set tsconfig = "@" ~ project_name ~ "/tsconfig" %}
+{#- oxfmt sorts the keys of a package.json by code point: the scope goes where it sorts. #}
+{%- if tsconfig < "@moonrepo/cli" %}
+    "{{ tsconfig }}": "workspace:*",
+{%- endif %}
     "@moonrepo/cli": "2.6.2",
+{%- if tsconfig > "@moonrepo/cli" %}
+    "{{ tsconfig }}": "workspace:*",
+{%- endif %}
     "dependency-cruiser": "18.7.0",
     "knip": "6.42.1",
     "oxfmt": "0.74.0",
